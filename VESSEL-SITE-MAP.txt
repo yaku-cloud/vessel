@@ -1,0 +1,25 @@
+vessel/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx                    # Hero + Manifesto + Collection
+│   ├── collection/[slug]/page.tsx  # Product page
+│   └── globals.css
+├── components/
+│   ├── fluid/
+│   │   ├── FluidCanvas.tsx         # ← Component 1 (below)
+│   │   └── fluid-presets.ts        # per-product sim params
+│   ├── transitions/
+│   │   └── PourTransition.ts       # ← Component 2 (below)
+│   ├── ui/
+│   │   ├── CustomCursor.tsx
+│   │   └── RippleLink.tsx
+│   └── sections/
+│       ├── Hero.tsx
+│       ├── Manifesto.tsx
+│       ├── Collection.tsx
+│       ├── ProductHero.tsx
+│       ├── Atelier.tsx
+│       └── Footer.tsx
+├── lib/
+│   └── reduced-motion.ts
+└── package.json

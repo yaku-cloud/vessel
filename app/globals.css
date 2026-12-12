@@ -1,0 +1,524 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e0d0c;
+  --color-ink-raised: #171614;
+  --color-paper: #e8e2d8;
+  --color-paper-dim: #a9a49b;
+  --color-still: #b8ccdb;
+  --color-amber: #db9e47;
+  --color-undertow: #1a6b75;
+
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-liquid: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+/* House palette, kept from the root globals.css so the promoted components'
+   var(--ink) / var(--bone) references resolve. The --color-* tokens above are
+   what the Tailwind classes read; these two sets are the same family, slightly
+   different values, and want reconciling. */
+:root {
+  --ink: #0e0d0c;
+  --bone: #f4f0ea;
+  --amber: #d99a47;
+  --teal: #0f6b76;
+  --stone: #b8c4ce;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: transparent;
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-paper-dim);
+}
+
+@utility hairline {
+  border-top: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
+}
+
+/* ── Collection rows ───────────────────────────────────────── */
+.scent-row {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.scent-row .scent-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--wash);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s var(--ease-out-liquid),
+    transform 0.5s var(--ease-out-liquid);
+}
+
+.scent-row:hover .scent-wash,
+.scent-row:focus-visible .scent-wash {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scent-row .vessel {
+  position: relative;
+  width: clamp(56px, 7vw, 92px);
+  aspect-ratio: 3 / 4;
+  border-radius: 4px 4px 10px 10px;
+  border: 1px solid color-mix(in oklab, var(--color-paper) 22%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 8%, transparent),
+    color-mix(in oklab, var(--accent) 20%, transparent)
+  );
+  overflow: hidden;
+}
+
+.scent-row .vessel::before {
+  /* the liquid */
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 80%, transparent),
+    var(--accent)
+  );
+  transition: height 0.7s var(--ease-out-liquid);
+}
+
+.scent-row .vessel::after {
+  /* meniscus: the bright line where liquid meets air */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 42%;
+  height: 1px;
+  background: color-mix(in oklab, white 60%, var(--accent));
+  opacity: 0.8;
+  transition: bottom 0.7s var(--ease-out-liquid);
+}
+
+.scent-row:hover .vessel::before,
+.scent-row:focus-visible .vessel::before {
+  height: 74%;
+}
+
+.scent-row:hover .vessel::after,
+.scent-row:focus-visible .vessel::after {
+  bottom: 74%;
+}
+
+/* ── Scroll cue ────────────────────────────────────────────── */
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue {
+  animation: cue 2.6s var(--ease-out-liquid) infinite;
+}
+
+/* ── Type scale tokens (#6, session 2026-11-04) ─────────────── */
+:root {
+  --text-mega: clamp(3.5rem, 13vw, 15rem);
+  --text-editorial: clamp(1.75rem, 4vw, 3.25rem);
+  --text-heading: clamp(1.25rem, 2.5vw, 2rem);
+  --text-body: clamp(0.875rem, 1vw, 1rem);
+  --text-eyebrow: 0.7rem;
+  --text-micro: 0.6rem;
+  --text-data: 0.85rem;
+}
+
+@utility type-mega {
+  font-family: var(--font-display);
+  font-size: var(--text-mega);
+  letter-spacing: -0.03em;
+  line-height: 0.84;
+}
+
+@utility type-editorial {
+  font-family: var(--font-display);
+  font-size: var(--text-editorial);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-style: italic;
+}
+
+@utility type-heading {
+  font-family: var(--font-sans);
+  font-size: var(--text-heading);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+@utility type-micro {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@utility type-data {
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Direction-brief build (2026-11-06): containment + chapter spine ── */
+
+/* Stacking bands: every fluid section lives in the z-10 band, every text
+   chapter in its own isolated z-20 band. Body paints the ink floor, so
+   chapters are opaque as a unit; the band guarantees nothing inside one
+   chapter can paint over a neighbouring chapter's stacking context. */
+.section-fluid {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+}
+.section-chapter {
+  position: relative;
+  z-index: 20;
+  isolation: isolate;
+  background: var(--color-ink);
+}
+
+/* Chapter opening rule: full-content-width hairline above each chapter. */
+.chapter-head {
+  border-top: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
+}
+
+/* Margin sentinel: a zero-height sticky marker at the top of each chapter;
+   its label hangs in the left gutter and parks just below the header for
+   the whole time the chapter occupies the viewport. Desktop-wide only.
+   Phase-1 defect fix: the label used to run horizontally and collide with
+   the chapter heading at ≥1400px (its text is wider than the gutter). It is
+   now a vertical spine — ~10px wide, so it can never reach a heading at any
+   width, and it no longer reads as a duplicate of the eyebrow beside it. */
+.chapter-pin {
+  position: sticky;
+  top: 96px;
+  height: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+.chapter-pin-label {
+  position: absolute;
+  left: -7.5rem;
+  top: 0.25rem;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-paper-dim);
+  white-space: nowrap;
+}
+@media (max-width: 1399px) {
+  .chapter-pin {
+    display: none;
+  }
+}
+
+/* ── 3D vessel stage (phase 3) ─────────────────────────────── */
+/* One fixed transparent canvas per page, mounted from the page (never
+   layout.tsx). z-25 sits above page content (.section-chapter z-20) and
+   below the header (z-30) and the cursor (z-10000). It never takes pointer
+   events — slots stay ordinary DOM underneath it. */
+.vessel-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Fallbacks (CSS flacon / flat .vessel box) stay visible until the stage
+   marks a slot live; a live slot crossfades them out. */
+.vessel-fallback {
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-vessel-live] .vessel-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+[data-vessel-live].vessel {
+  background: transparent;
+  border-color: transparent;
+}
+[data-vessel-live].vessel::before,
+[data-vessel-live].vessel::after {
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vessel-fallback,
+  [data-vessel-live].vessel::before,
+  [data-vessel-live].vessel::after {
+    transition: none;
+  }
+}
+
+/* Header backing on scroll: the fixed header is transparent over the hero,
+   and gains an ink-backed plate the moment the page moves. Nothing bleeds
+   through; no word rides raw fluid outside the hero chapter. */
+.site-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--color-ink) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+html[data-header-backed] .site-head::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-head::before {
+    transition: none;
+  }
+}
+
+/* ── Header v2 (session header-wordmark 2026-11-20) — appended, nothing above
+   was edited. The old rules above still define the scrolled plate; these
+   override with a permanent feathered veil. ─────────────────────────────── */
+
+/* Permanent veil: blurs, dims and tints whatever is behind the header (live
+   fluid, sloshing glass) so paper text always sits on near-ink. The mask
+   feathers the bottom edge to nothing — there is no visible plate edge over
+   the hero. */
+.site-head::before {
+  inset: 0 0 -56px 0;
+  opacity: 1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-ink) 92%, transparent) 0%,
+    color-mix(in oklab, var(--color-ink) 74%, transparent) 55%,
+    color-mix(in oklab, var(--color-ink) 0%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) brightness(0.5) saturate(1.1);
+  backdrop-filter: blur(14px) brightness(0.5) saturate(1.1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 42%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 42%, transparent 100%);
+  border-bottom: 0;
+  transition: none;
+}
+/* Once the page moves, firm up into a hairline plate (the old behaviour,
+   restyled on ::after so the veil above keeps its feather). */
+.site-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--color-ink) 94%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+html[data-header-backed] .site-head::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-head::after {
+    transition: none;
+  }
+}
+
+/* Wordmark: V-vessel + ESSEL. Cap height of Instrument Serif ≈ 0.7em. */
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--color-paper);
+}
+.wordmark-v {
+  width: 0.66em;
+  height: 0.73em;
+  margin-right: 0.08em;
+  align-self: baseline;
+  overflow: visible;
+  transform: translateY(0.015em);
+}
+.wordmark-text {
+  letter-spacing: 0.2em;
+  margin-right: -0.2em; /* cancel the trailing tracking so the lockup is optically tight */
+}
+.wordmark-liquid {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wordmark:hover .wordmark-liquid {
+  animation: wordmark-rock 1100ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+@keyframes wordmark-rock {
+  0% { transform: rotate(-5deg); }
+  30% { transform: rotate(7deg) translateY(-0.6px); }
+  62% { transform: rotate(-3deg); }
+  100% { transform: rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark:hover .wordmark-liquid {
+    animation: none;
+  }
+}
+@media (max-width: 480px) {
+  .wordmark {
+    font-size: 1.35rem;
+  }
+}
+
+/* Header nav: scent names at full paper brightness, with the scent's colour
+   as a dot; the current page keeps its dot lit and a drawn rule beneath. */
+.site-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.55rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-paper) 82%, transparent);
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-nav-link:hover,
+.site-nav-link.is-current {
+  color: var(--color-paper);
+}
+.site-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dot);
+  opacity: 0.55;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-nav-link:hover .site-nav-dot,
+.site-nav-link.is-current .site-nav-dot {
+  opacity: 1;
+  transform: scale(1.35);
+  box-shadow: 0 0 10px var(--dot);
+}
+.site-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.3rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-nav-link:hover::after,
+.site-nav-link.is-current::after {
+  transform: scaleX(1);
+}
+@media (max-width: 480px) {
+  .site-nav-link {
+    padding: 0.55rem 0.4rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+  .site-nav-dot {
+    display: none;
+  }
+  .site-nav-link::after {
+    left: 0.4rem;
+    right: 0.4rem;
+  }
+}

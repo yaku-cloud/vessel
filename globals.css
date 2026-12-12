@@ -1,0 +1,17 @@
+:root {
+  --ink: #0E0D0C;
+  --bone: #F4F0EA;
+  --amber: #D99A47;
+  --teal: #0F6B76;
+  --stone: #B8C4CE;
+}
+
+html, body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: system-ui, -apple-system, sans-serif;
+  /* reserve space for a custom cursor; the component sets cursor: none itself */
+}
+
+/* Prevent iOS Safari's tap-highlight from drawing on ripples */
+* { -webkit-tap-highlight-color: transparent; }
