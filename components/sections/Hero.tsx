@@ -137,17 +137,29 @@ export function Hero() {
     const root = sectionRef.current;
     if (!root) return;
     const run = gsap.context(() => {
+      // Each glyph surfaces from below like a drop leaving the fluid: deep
+      // blur, stretched tall, settling to its shape as it clears the surface.
+      // The fluid shows first (0.35s), then the line rises letter by letter.
+      const from = {
+        y: '0.55em',
+        scaleY: 1.4,
+        opacity: 0,
+        filter: 'blur(18px)',
+        transformOrigin: '50% 100%',
+      };
       const to = {
         y: 0,
+        scaleY: 1,
         opacity: 1,
         filter: 'blur(0px)',
-        duration: 0.7,
-        stagger: 0.03,
+        duration: 1.35,
+        delay: 0.35,
+        stagger: 0.055,
         ease: LIQUID_EASE,
         clearProps: 'transform,filter',
       };
-      gsap.fromTo(root.querySelectorAll('[data-hero-char]'), { y: 24, opacity: 0, filter: 'blur(6px)' }, to);
-      gsap.fromTo(root.querySelectorAll('[data-halo-char]'), { y: 24, opacity: 0, filter: 'blur(6px)' }, to);
+      gsap.fromTo(root.querySelectorAll('[data-hero-char]'), from, to);
+      gsap.fromTo(root.querySelectorAll('[data-halo-char]'), from, to);
     }, root);
     return () => run.revert();
   }, []);

@@ -81,42 +81,55 @@ export function ProductHero({ product }: { product: Product }) {
         {...presets[product.slug]}
       />
 
-      <div className="relative z-10 flex min-h-svh flex-col justify-between px-5 pb-8 pt-32 sm:px-8 lg:px-12 pointer-events-none select-none">
+      <div className="relative z-10 flex min-h-svh flex-col px-5 pb-10 pt-28 sm:px-8 lg:px-12 pointer-events-none select-none">
         <style>{VEIL_CSS}</style>
 
-        {/* Top hairline — one hugging veil per side. */}
-        <div className="hairline type-micro flex items-baseline justify-between gap-6 border-b-0 pt-4 text-paper-dim">
+        {/* Asymmetric layout: facts and the buy link sit small at the top,
+            the fluid gets the middle of the screen to itself, and the name
+            settles bottom-left — negative space as design. */}
+        <div className="hairline type-micro flex items-start justify-between gap-6 border-b-0 pt-4 text-paper-dim">
           <span className="relative w-fit px-30 -mx-30 py-30 -my-30">
             <span aria-hidden="true" className="product-veil" />
             <span className="relative z-[1]">{product.concentration}</span>
           </span>
-          <span className="relative w-fit px-30 -mx-30 py-30 -my-30">
+          <span className="relative w-fit px-30 -mx-30 py-30 -my-30 text-right">
             <span aria-hidden="true" className="product-veil" />
-            <span className="relative z-[1]">{product.family}</span>
+            <span className="relative z-[1] flex flex-col items-end gap-2">
+              <span className="type-data text-paper">${product.price} · {product.volume}</span>
+              <a
+                href="#vessel"
+                data-cursor="pour"
+                data-cursor-label="Pour"
+                className="pointer-events-auto text-paper underline decoration-paper/30 underline-offset-4 transition-colors duration-200 hover:decoration-paper"
+              >
+                Add to vessel ↓
+              </a>
+            </span>
           </span>
         </div>
 
-        {/* Title block — one veil hugging the whole stack. */}
-        <div className="relative w-fit max-w-full px-30 -mx-30 py-30 -my-30">
-          <span aria-hidden="true" className="product-veil" />
-          <div className="relative z-[1]">
-            <p className="eyebrow mb-4">{product.behaviour}</p>
-            <h1 className="type-mega">{product.name}</h1>
-            <p className="mt-4 text-lg italic text-paper/80 sm:text-2xl">{product.tagline}</p>
-          </div>
-        </div>
+        <div className="flex-1" aria-hidden="true" />
 
-        {/* Bottom row — copy fix: "Draw through the surface…". */}
-        <div className="hairline flex flex-wrap items-end justify-between gap-4 pt-4">
-          <div className="relative w-fit px-30 -mx-30 py-30 -my-30">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          {/* Title block — one veil hugging the whole stack. */}
+          <div className="relative w-fit max-w-full px-30 -mx-30 py-30 -my-30">
             <span aria-hidden="true" className="product-veil" />
-            <p className="relative z-[1] max-w-sm type-body text-paper-dim">
-              Draw through the surface. It moves here the way {product.name} moves on skin.
-            </p>
+            <div className="relative z-[1]">
+              <p className="eyebrow mb-4">{product.behaviour}</p>
+              <h1 className="type-mega">{product.name}</h1>
+              <p className="mt-4 text-lg italic text-paper/80 sm:text-2xl">{product.tagline}</p>
+            </div>
           </div>
-          <div className="relative w-fit px-30 -mx-30 py-30 -my-30">
+
+          {/* Copy fix: "Draw through the surface…". */}
+          <div className="relative w-fit px-30 -mx-30 py-30 -my-30 lg:mb-3 lg:text-right">
             <span aria-hidden="true" className="product-veil" />
-            <p className="relative z-[1] type-data">${product.price} · {product.volume}</p>
+            <div className="relative z-[1]">
+              <p className="type-micro text-paper-dim">{product.family}</p>
+              <p className="mt-3 max-w-xs type-body text-paper-dim">
+                Draw through the surface. It moves here the way {product.name} moves on skin.
+              </p>
+            </div>
           </div>
         </div>
       </div>

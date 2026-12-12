@@ -34,8 +34,10 @@ function Chapter({
   eyebrow,
   label,
   stacked = false,
+  id,
   children,
 }: {
+  id?: string;
   index: string;
   eyebrow: string;
   label: string;
@@ -44,8 +46,9 @@ function Chapter({
 }) {
   return (
     <section
+      id={id}
       aria-label={label}
-      className="section-chapter mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 lg:py-20"
+      className="section-chapter mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-14 sm:px-8 lg:py-20"
     >
       <div className="chapter-head grid gap-x-10 gap-y-8 pt-6 lg:grid-cols-12">
         <p className={`eyebrow ${stacked ? 'lg:col-span-12' : 'lg:col-span-3'}`}>
@@ -317,7 +320,7 @@ function TiltBottle({ product }: { product: Product }) {
   const label = LABEL_STYLE[product.slug];
 
   return (
-    <Chapter index="05" eyebrow="The vessel" label="The vessel" stacked>
+    <Chapter id="vessel" index="05" eyebrow="The vessel" label="The vessel" stacked>
       {/* The slot is a normal DOM box (cursor + pointer events intact); the
           stage draws the bottle into it. The CSS flacon below is the no-WebGL
           fallback and hides once the slot goes live. */}
