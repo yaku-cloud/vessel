@@ -52,12 +52,15 @@ export type ScentKey = keyof typeof presets;
  */
 export const heroPreset: FluidParams = {
   color: [0.39, 0.16, 0.22],
-  splatForce: 2200,
-  velocityDissipation: 0.15,
-  densityDissipation: 1.25,
-  splatRadius: 0.26,
-  curl: 15,
-  ambientInterval: 4500,
+  splatForce: 2600,
+  velocityDissipation: 0.12,
+  // Owner (2026-12-12): richer mixing in hero + footer. Dye lingers longer
+  // (1.25 → 0.6) and curls more (15 → 30), bursts come more often; the
+  // hero's text veils carry legibility. Still well short of the k≈6 white-out.
+  densityDissipation: 0.6,
+  splatRadius: 0.3,
+  curl: 30,
+  ambientInterval: 3200,
 };
 
 /**
