@@ -132,11 +132,11 @@ export function Atelier() {
                 data-stage
                 className="flex flex-col gap-3 border-t border-paper/10 py-6 first:border-t-0 lg:border-t lg:py-0 lg:first:border-t"
               >
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper-dim">
+                <h3 className="eyebrow">{item.stage}</h3>
+                <p className="font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-[0.92] tracking-[-0.02em] text-paper">
                   {item.time}
                 </p>
-                <h3 className="text-2xl">{item.stage}</h3>
-                <p className="text-[15px] leading-relaxed text-paper-dim">{item.body}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-paper-dim">{item.body}</p>
               </li>
             ))}
           </ol>

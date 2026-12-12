@@ -16,16 +16,12 @@
   --ease-out-liquid: cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
-/* House palette, kept from the root globals.css so the promoted components'
-   var(--ink) / var(--bone) references resolve. The --color-* tokens above are
-   what the Tailwind classes read; these two sets are the same family, slightly
-   different values, and want reconciling. */
+/* House palette for components that read var(--ink) / var(--bone). The scent
+   colours live only in the --color-* tokens above (#8: the unused --amber,
+   --teal and --stone duplicates were removed). */
 :root {
   --ink: #0e0d0c;
   --bone: #f4f0ea;
-  --amber: #d99a47;
-  --teal: #0f6b76;
-  --stone: #b8c4ce;
 }
 
 @layer base {
@@ -83,9 +79,9 @@
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--text-eyebrow); /* #29: one eyebrow, per the type table (0.7rem / 0.18em) */
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-paper-dim);
 }

@@ -67,20 +67,23 @@ export function Footer() {
 
       {/* The pool — full bleed, stirrable (no data-cursor, so the cursor
           resolves the raw canvas to its 'stir' state). */}
-      <div className="section-fluid relative mt-8 h-[44vh] min-h-[300px] w-full overflow-hidden bg-ink">
+      <div className="section-fluid relative mt-8 h-[52vh] min-h-[340px] w-full overflow-hidden bg-ink">
         <FluidCanvas className="absolute inset-0" {...heroPreset} ambient />
-        <div className="relative z-10 flex h-full items-end justify-between gap-6 px-5 pb-8 sm:px-8 lg:px-12">
-          <p
-            className="type-editorial text-paper"
-            style={{
-              textShadow:
-                '0 0 14px rgba(14,13,12,0.85), 0 0 40px rgba(14,13,12,0.6), 0 0 2px rgba(14,13,12,0.9)',
-            }}
-          >
-            Pour slowly.
-          </p>
-          <p className="type-micro shrink-0 text-paper-dim">Stir the pool</p>
-        </div>
+        {/* The screenshot word: the sign-off at display scale, its baseline
+            sunk below the pool's edge so the pool crops the descenders. */}
+        <p
+          className="pointer-events-none absolute bottom-0 left-0 z-10 translate-y-[14%] select-none whitespace-nowrap pl-3 font-display italic leading-[0.8] tracking-[-0.035em] text-paper sm:pl-6 lg:pl-10"
+          style={{
+            fontSize: 'clamp(5.5rem, 21vw, 22rem)',
+            textShadow:
+              '0 0 24px rgba(14,13,12,0.85), 0 0 70px rgba(14,13,12,0.6), 0 0 3px rgba(14,13,12,0.9)',
+          }}
+        >
+          Pour slowly.
+        </p>
+        <p className="type-micro absolute right-5 top-6 z-10 text-paper-dim sm:right-8 lg:right-12">
+          Stir the pool
+        </p>
       </div>
     </footer>
   );

@@ -47,16 +47,17 @@ export function Manifesto() {
       <header className="chapter-head mb-10 pt-5" data-reveal>
         <p className="eyebrow">01 · House note</p>
       </header>
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-6" data-reveal>
-          <h2 className="type-editorial">
-            A fragrance is a liquid before it is a smell. We build for the way it{' '}
-            <span className="italic">moves</span>, then bottle that.
-          </h2>
-        </div>
+      <h2 className="font-display leading-[0.9] tracking-[-0.03em]" data-reveal>
+        <span className="block text-[clamp(3rem,9.5vw,10.5rem)]">A fragrance is a liquid</span>
+        <span className="block text-[clamp(3rem,9.5vw,10.5rem)] italic lg:pl-[18%]">before it is a smell.</span>
+        <span className="type-editorial mt-6 block text-paper-dim lg:pl-[48%]">
+          We build for the way it <span className="italic text-paper">moves</span>, then bottle that.
+        </span>
+      </h2>
 
+      <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-8">
         <div
-          className="flex flex-col gap-6 type-body text-paper-dim lg:col-span-6"
+          className="flex flex-col gap-6 type-body text-paper-dim lg:col-span-4"
           data-cursor="read"
           data-reveal
         >
@@ -65,16 +66,24 @@ export function Manifesto() {
             rather show you the substance: how long a scent takes to arrive, how long it holds a
             line, whether it settles or keeps pulling.
           </p>
+        </div>
+        <div
+          className="flex flex-col gap-6 type-body text-paper-dim lg:col-span-4 lg:col-start-5 lg:pt-24"
+          data-cursor="read"
+          data-reveal
+        >
           <p>
             Every page here runs the same fluid solver, tuned to one scent&apos;s behaviour.
             Still closes over the moment you stop moving. Amber drags. Undertow never quite
             finishes settling, which is exactly what it smells like on skin at hour four.
           </p>
-          <ul className="hairline mt-2 flex flex-col">
+        </div>
+        <div className="lg:col-span-4 lg:col-start-9 lg:pt-48" data-reveal>
+          <ul className="hairline flex flex-col">
             {rows.map((row) => (
               <li
                 key={row.name}
-                className="flex items-baseline gap-4 border-b border-paper/10 py-3 last:border-b-0"
+                className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-paper/10 py-3 last:border-b-0"
               >
                 <span
                   className="size-2 shrink-0 rounded-full"
@@ -83,7 +92,7 @@ export function Manifesto() {
                 />
                 <span className="font-display text-xl leading-none">{row.name}</span>
                 <span className="eyebrow">{row.family}</span>
-                <span className="ml-auto text-right type-body">{row.behaviour}</span>
+                <span className="basis-full pl-6 type-body text-paper-dim">{row.behaviour}</span>
               </li>
             ))}
           </ul>
