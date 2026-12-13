@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
-import { motion } from 'framer-motion';
+import { Reveal } from '@/components/ui/Reveal';
 import { pourTransition } from '@/components/transitions/PourTransition';
 import { prefersReducedMotion, useReducedMotion } from '@/lib/reduced-motion';
 import { RippleLink } from '@/components/ui/RippleLink';
@@ -12,6 +12,7 @@ import { useMagnetic } from '@/components/ui/useMagnetic';
 import { requestTiltSlosh } from '@/components/fluid/tilt-slosh';
 import type { VesselHandle } from '@/components/fluid/vessel-registry';
 import type { Product } from '@/lib/products';
+import { STUDIO } from '@/lib/credit';
 
 /**
  * Reduced-motion branch is driven by the project's useSyncExternalStore hook
@@ -86,17 +87,18 @@ function NotesPyramid({ product }: { product: Product }) {
           >
             {/* each note blooms as a pigment drop in the scent's accent when
                 its column scrolls into view */}
-            <motion.span
+            <Reveal
+              as="span"
               aria-hidden="true"
               className="size-[6px] shrink-0 rounded-full"
               style={{
                 background: product.accent,
                 boxShadow: `0 0 9px ${product.accent}99`,
               }}
-              initial={reduce ? false : { scale: 0, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.7 }}
-              transition={{ duration: 0.55, delay: j * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              from={{ scale: 0, opacity: 0 }}
+              amount={0.7}
+              duration={0.55}
+              delay={j * 0.07}
             />
             {item}
           </li>
@@ -114,16 +116,9 @@ function NotesPyramid({ product }: { product: Product }) {
               {column(layer, i)}
             </div>
           ) : (
-            <motion.div
-              key={layer.label}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.6, delay: i * STAGGER, ease: [0.22, 1, 0.36, 1] }}
-              data-row={i}
-            >
+            <Reveal key={layer.label} from={{ opacity: 0, y: 18 }} delay={i * STAGGER} data-row={i}>
               {column(layer, i)}
-            </motion.div>
+            </Reveal>
           )
         )}
       </div>
@@ -149,18 +144,17 @@ function TheSubstance({ product }: { product: Product }) {
 /* ── 04 · Editorial pull ────────────────────────────────────── */
 
 function EditorialPull({ product }: { product: Product }) {
-  const reduce = useReducedMotion();
   return (
     <Chapter index="04" eyebrow="From the house" label="Editorial">
-      <motion.blockquote
-        initial={reduce ? false : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: reduce ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
+      <Reveal
+        as="blockquote"
+        from={{ opacity: 0, y: 20 }}
+        amount={0.5}
+        duration={0.8}
         className="max-w-[18ch] font-display text-[clamp(2.1rem,4.8vw,4.25rem)] italic leading-[1.04] text-paper"
       >
         {product.editorial}
-      </motion.blockquote>
+      </Reveal>
       <p className="type-micro mt-7 text-paper-dim">
         {product.name} · {product.family}
       </p>
@@ -555,6 +549,9 @@ function SizeBuy({ product }: { product: Product }) {
           <span aria-live="polite">{confirmed ? 'In the vessel.' : 'Add to vessel'}</span>
         </RippleLink>
       </span>
+      <p className="type-micro mt-3 text-paper-dim">
+        A concept piece by {STUDIO.name}. Nothing is sold here, and there is no checkout.
+      </p>
     </div>
   );
 }

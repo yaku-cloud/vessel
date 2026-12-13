@@ -6,6 +6,7 @@ import { RippleLink } from '@/components/ui/RippleLink';
 import { VesselCount } from '@/components/ui/VesselCount';
 import { Wordmark } from '@/components/ui/Wordmark';
 import { products, slugs } from '@/lib/products';
+import { STUDIO } from '@/lib/credit';
 
 /**
  * The fixed header. Its own legibility is the point: a feathered ink veil
@@ -19,15 +20,19 @@ import { products, slugs } from '@/lib/products';
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="site-head pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-5 py-5 sm:px-8 lg:px-12">
-      <Link
-        href="/"
-        data-cursor
-        aria-label="Vessel — home"
-        className="pointer-events-auto"
-      >
-        <Wordmark />
-      </Link>
+    <header className="site-head pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 sm:flex-nowrap sm:items-start sm:gap-6 px-4 py-5 sm:px-8 lg:px-12">
+      <div className="flex flex-col items-start gap-1.5">
+        <Link
+          href="/"
+          data-cursor
+          aria-label="Vessel — home"
+          className="pointer-events-auto"
+        >
+          <Wordmark />
+        </Link>
+        {/* Always visible: this is a concept, not a shop. */}
+        <StudioCredit className="hidden sm:block" />
+      </div>
       <nav
         aria-label="Fragrances"
         className="pointer-events-auto flex items-center gap-1 sm:gap-2"
@@ -51,6 +56,21 @@ export function SiteHeader() {
         })}
         <VesselCount />
       </nav>
+      <StudioCredit className="basis-full sm:hidden" />
     </header>
+  );
+}
+
+function StudioCredit({ className = '' }: { className?: string }) {
+  return (
+    <a
+      href={STUDIO.url}
+      target="_blank"
+      rel="noopener"
+      data-cursor
+      className={`pointer-events-auto type-micro whitespace-nowrap text-paper-dim transition-colors duration-200 hover:text-paper ${className}`}
+    >
+      Concept by {STUDIO.name} ↗
+    </a>
   );
 }

@@ -61,15 +61,38 @@ export function VesselStage() {
       }
     };
 
-    // Double rAF: the first callback runs before the paint, the second after
-    // it — three is only ever requested once the page has painted.
+    // Three (~150 KB gzipped) is only requested once a bottle is about to be
+    // seen: on the home page the hero bottle is on screen at once, on product
+    // pages the vessel chapter is far below the fold, so it waits for scroll.
+    // Double rAF keeps the request after the first paint either way.
+    let raf1 = 0;
     let raf2 = 0;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => void start());
-    });
+    let armed = false;
+    const near = () => {
+      const reach = window.innerHeight * 1.5;
+      for (const slot of getVesselSlots()) {
+        const r = slot.el.getBoundingClientRect();
+        if (r.bottom > -reach && r.top < window.innerHeight + reach) return true;
+      }
+      return false;
+    };
+    const check = () => {
+      if (armed || cancelled || !near()) return;
+      armed = true;
+      window.removeEventListener('scroll', check);
+      offRegistry();
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => void start());
+      });
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    const offRegistry = onVesselRegistryChange(check);
+    raf1 = requestAnimationFrame(check);
 
     return () => {
       cancelled = true;
+      window.removeEventListener('scroll', check);
+      offRegistry();
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
       teardown?.();

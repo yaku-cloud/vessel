@@ -4,6 +4,7 @@ import { Wordmark } from '@/components/ui/Wordmark';
 import { FluidCanvas } from '@/components/fluid/FluidCanvas';
 import { heroPreset } from '@/components/fluid/fluid-presets';
 import { products, slugs } from '@/lib/products';
+import { STUDIO } from '@/lib/credit';
 
 /**
  * The footer ends in a full-bleed pool — a live, stirrable fluid surface
@@ -58,9 +59,18 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="type-micro text-paper-dim sm:col-span-2 lg:col-span-1">
-            <p>Vessel Parfums · Est. 2024</p>
-            <p className="mt-1">All three scents, one solver</p>
+          <div className="type-micro leading-[1.7] text-paper-dim sm:col-span-2 lg:col-span-1">
+            <p>A fictional fragrance house. All three scents, one solver.</p>
+            <a
+              href={STUDIO.url}
+              target="_blank"
+              rel="noopener"
+              data-cursor="pour"
+              data-cursor-label="Visit"
+              className="mt-4 block text-paper transition-opacity duration-200 hover:opacity-80"
+            >
+              Designed and built by {STUDIO.name}. Want one like it? ↗
+            </a>
           </div>
         </div>
       </div>
